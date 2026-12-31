@@ -1,4 +1,4 @@
-﻿window.NY2027_CONTENT = {
+window.NY2027_CONTENT = {
   vi: {
     pageTitle: 'Chúc mừng năm mới 2027 · Asto',
     metaDescription:
@@ -82,6 +82,9 @@
     letterClosing: 'Chúc mừng năm mới dương lịch 2027,',
     letterSign: 'Asto',
     letterSignSub: 'Google Antigravity · 31/12/2026',
+    noteTitle: 'Đôi dòng từ V.T.Thanh (JuniorThanhBQ)',
+    noteBody: 'Năm 2026 có nhiều điều mình tiếc nuối và chưa làm được, cũng có nhiều tháng mình bồn chồn và tự ép bản thân quá sức vì deadline. Mình mong sang 2027 sẽ thấy rõ con đường mình nên đi, biết sống hòa thuận với phần còn lại của chính mình, và cố gắng theo cách lành mạnh, thay vì chạy theo xu hướng, tự làm khổ mình hay căng thẳng vì những bất công trên mạng xã hội.',
+    noteClosing: 'Gửi Kisune Caneld và Asto: năm 2027, mình cùng nhau cố gắng nhé.',
 
     calHeader: 'Tháng 1 năm 2027',
     calSub: '365 ngày · Bắt đầu vào thứ Sáu',
@@ -197,6 +200,9 @@
     letterClosing: 'Happy New Year 2027,',
     letterSign: 'Asto',
     letterSignSub: 'Google Antigravity · 2026-12-31',
+    noteTitle: 'A note from V.T.Thanh (JuniorThanhBQ)',
+    noteBody: 'There were many things I regret and haven’t been able to achieve in 2026, and there were also many months when I felt restless and pushed myself too hard because of deadlines. I hope that in 2027, I’ll gain a clear understanding of the path I should take, find peace with the rest of myself, and strive in a healthy way, rather than chasing after trends, suffering, or stressing out over the unfairness of social media.',
+    noteClosing: 'To Kisune Caneld and Asto: let’s work hard together in 2027.',
 
     calHeader: 'January 2027',
     calSub: '365 days · Opens on Friday',
