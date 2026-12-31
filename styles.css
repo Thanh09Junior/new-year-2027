@@ -1077,7 +1077,7 @@ a {
 
 /* Note from the author */
 .owner-note {
-  max-width: 62ch;
+  max-width: 72ch;
   margin: 0 auto;
   padding-left: var(--sp-5);
   border-left: 2px solid var(--accent-gold-line);
@@ -1094,6 +1094,7 @@ a {
 }
 .owner-note p {
   margin: 0;
+  text-align: justify;
   font-size: var(--text-base);
   line-height: 1.72;
   color: var(--ink-secondary);
