@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'sha256-YpCXAQHBITEme8AVjAfEDveKLf6gqqJgepcP+WyK+jY=' 'sha256-2rA9mZyKD/BxRUdSols8K6E3ReuaqxbFBIu8d20gQDY='; style-src 'sha256-Rh7lym7sA6Xl5a+FeEZ/F/Yb8vIuikXRBzWwXbUHZQk='; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'sha256-YpCXAQHBITEme8AVjAfEDveKLf6gqqJgepcP+WyK+jY=' 'sha256-KeytlKCLl2jPmOtr/tnC5umtctfr7TLtvTeMSvh+xM0='; style-src 'sha256-Rh7lym7sA6Xl5a+FeEZ/F/Yb8vIuikXRBzWwXbUHZQk='; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <title>Chúc mừng năm mới 2027 · Asto</title>
@@ -1730,7 +1730,6 @@ a {
               class="bloc-mount"
               id="bloc-toggle"
               aria-pressed="false"
-              aria-label="Tờ lịch ngày 31 tháng 12 năm 2026. Chạm để xé sang ngày 1 tháng 1 năm 2027."
             >
               <span class="bloc-header" aria-hidden="true">
                 <span class="bloc-grommet"></span>
@@ -1738,7 +1737,7 @@ a {
               </span>
               <span class="bloc-stage">
                 <!-- Under sheet: Jan 1, 2027 -->
-                <span class="bloc-sheet bloc-sheet-new">
+                <span class="bloc-sheet bloc-sheet-new" aria-hidden="true">
                   <span class="bloc-perf" aria-hidden="true"></span>
                   <span class="bloc-month" data-i18n="blocNewMonth">Tháng 1 · 2027</span>
                   <span class="bloc-day bloc-day-new tabular-nums" data-i18n="blocNewDay">01</span>
@@ -1746,7 +1745,7 @@ a {
                   <span class="bloc-hint" data-i18n="blocNewHint">Chạm để xem lại 31/12</span>
                 </span>
                 <!-- Top tear-off sheet: Dec 31, 2026 -->
-                <span class="bloc-sheet bloc-sheet-old">
+                <span class="bloc-sheet bloc-sheet-old" aria-hidden="false">
                   <span class="bloc-perf" aria-hidden="true"></span>
                   <span class="bloc-month" data-i18n="blocOldMonth">Tháng 12 · 2026</span>
                   <span class="bloc-day tabular-nums" data-i18n="blocOldDay">31</span>
@@ -2199,11 +2198,13 @@ a {
   }
 
   function updateBlocState() {
-    var t = content[state.lang];
     var btn = byId('bloc-toggle');
     if (!btn) return;
     btn.setAttribute('aria-pressed', state.blocTorn ? 'true' : 'false');
-    btn.setAttribute('aria-label', state.blocTorn ? t.blocAriaNew : t.blocAriaOld);
+    var oldSheet = btn.querySelector('.bloc-sheet-old');
+    var newSheet = btn.querySelector('.bloc-sheet-new');
+    if (oldSheet) oldSheet.setAttribute('aria-hidden', state.blocTorn ? 'true' : 'false');
+    if (newSheet) newSheet.setAttribute('aria-hidden', state.blocTorn ? 'false' : 'true');
   }
 
   function updateThemeButton() {
