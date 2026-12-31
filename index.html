@@ -1,0 +1,371 @@
+<!doctype html>
+<html lang="vi" data-theme="light" data-lang="vi" data-motion="on">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self'; style-src 'self'; font-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
+    <meta name="referrer" content="strict-origin-when-cross-origin" />
+    <title>Chúc mừng năm mới 2027 · Asto</title>
+    <meta
+      name="description"
+      content="Một tấm thiệp nhỏ đón năm mới dương lịch 2027, nhìn lại năm 2026 và gửi vài lời chúc ấm áp tới bạn."
+    />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+    <script src="theme-init.js"></script>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <a class="skip-link" href="#letter" data-i18n="skipLink">Chuyển tới lời chúc</a>
+
+    <div class="ambient-layer" aria-hidden="true">
+      <div class="endpaper-pattern"></div>
+      <div class="paper-wash"></div>
+      <canvas id="festive-canvas" class="festive-canvas"></canvas>
+    </div>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a href="#top" class="brand" aria-label="Asto 2027">
+          <svg
+            class="brand-mark"
+            width="30"
+            height="30"
+            viewBox="0 0 64 64"
+            fill="none"
+            aria-hidden="true"
+          >
+            <circle class="mark-seal" cx="32" cy="32" r="30" />
+            <circle class="mark-ring" cx="32" cy="32" r="26.5" stroke-width="1.2" />
+            <polygon class="fox-base" points="18,14 26.5,24 32,21.5 37.5,24 46,14 48.5,30 43.5,39.5 32,47.6 20.5,39.5 15.5,30" />
+            <polygon class="fox-light" points="18,14 26.5,24 15.5,30" />
+            <polygon class="fox-mid" points="46,14 37.5,24 48.5,30" />
+            <polygon class="fox-ear-in-l" points="19.8,18.2 24.4,23.8 18.6,27.1" />
+            <polygon class="fox-ear-in-r" points="44.2,18.2 39.6,23.8 45.4,27.1" />
+            <polygon class="fox-light" points="15.5,30 26.5,24 32,35.5 32,47.5 20.5,39.5" />
+            <polygon class="fox-mid" points="48.5,30 37.5,24 32,35.5 32,47.5 43.5,39.5" />
+            <polygon class="fox-crown" points="26.5,24 32,21.5 37.5,24 32,35.5" />
+            <polygon class="fox-jaw-l" points="24,41.5 32,47.5 32,35.5" />
+            <polygon class="fox-shadow" points="40,41.5 32,47.5 32,35.5" />
+            <polygon class="fox-nose" points="28.8,43.4 35.2,43.4 32,47.6" />
+            <polygon class="fox-iris" points="21.6,32.6 28,34.8 25.2,35.9 22.1,34.2" />
+            <polygon class="fox-iris" points="42.4,32.6 36,34.8 38.8,35.9 41.9,34.2" />
+          </svg>
+          <span class="brand-name">Asto</span>
+        </a>
+
+        <nav class="header-nav" aria-label="Điều hướng">
+          <a href="#memories" class="nav-link" data-i18n="navMemories">Nhìn lại</a>
+          <a href="#letter" class="nav-link" data-i18n="navLetter">Thư đầu năm</a>
+          <a href="#calendar" class="nav-link" data-i18n="navCalendar">Lịch tháng 1</a>
+        </nav>
+
+        <div class="header-controls">
+          <div class="lang-switch" role="group" data-i18n-aria="langGroupLabel" aria-label="Ngôn ngữ">
+            <button type="button" class="ctrl-btn lang-btn" data-lang-choice="vi" aria-pressed="true">VI</button>
+            <button type="button" class="ctrl-btn lang-btn" data-lang-choice="en" aria-pressed="false">EN</button>
+          </div>
+          <button
+            type="button"
+            class="ctrl-btn theme-btn"
+            id="theme-toggle"
+            aria-label="Đổi sang nền đêm"
+          >
+            <svg class="theme-icon icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M20.5 14.5A8.5 8.5 0 0 1 9.5 3.5a8.5 8.5 0 1 0 11 11z" />
+            </svg>
+            <svg class="theme-icon icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="4" />
+              <line x1="12" y1="2.5" x2="12" y2="5" />
+              <line x1="12" y1="19" x2="12" y2="21.5" />
+              <line x1="4.9" y1="4.9" x2="6.7" y2="6.7" />
+              <line x1="17.3" y1="17.3" x2="19.1" y2="19.1" />
+              <line x1="2.5" y1="12" x2="5" y2="12" />
+              <line x1="19" y1="12" x2="21.5" y2="12" />
+              <line x1="4.9" y1="19.1" x2="6.7" y2="17.3" />
+              <line x1="17.3" y1="6.7" x2="19.1" y2="4.9" />
+            </svg>
+            <span class="theme-label" id="theme-label">Nền đêm</span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <main id="main">
+      <!-- Greeting Card Front Cover -->
+      <section class="section-cover" id="top">
+        <div class="container">
+          <div class="card-cover">
+            <!-- Hand-coded gold-foil woodcut burst with slow celestial drift -->
+            <svg class="cover-burst" viewBox="0 0 420 420" fill="none" aria-hidden="true">
+              <g id="cover-burst-rays"></g>
+              <circle class="burst-ring" cx="210" cy="210" r="142" stroke-width="0.9" />
+              <circle class="burst-ring-soft" cx="210" cy="210" r="176" stroke-width="0.7" stroke-dasharray="3 7" />
+            </svg>
+
+            <!-- Hand-coded winter flowering branch with ink-draw & soft breeze sway -->
+            <svg class="cover-branch" viewBox="0 0 280 220" fill="none" aria-hidden="true">
+              <path
+                class="branch-stem branch-draw"
+                pathLength="100"
+                d="M282 14 C228 36, 186 56, 144 96 C114 124, 82 138, 46 154"
+                stroke-width="2"
+                stroke-linecap="round"
+              />
+              <path
+                class="branch-stem branch-draw"
+                pathLength="100"
+                d="M186 56 C166 38, 144 30, 120 30"
+                stroke-width="1.35"
+                stroke-linecap="round"
+              />
+              <path
+                class="branch-stem branch-draw"
+                pathLength="100"
+                d="M144 96 C150 124, 144 148, 130 172"
+                stroke-width="1.3"
+                stroke-linecap="round"
+              />
+              <path
+                class="branch-stem branch-draw"
+                pathLength="100"
+                d="M210 44 C216 72, 212 92, 200 112"
+                stroke-width="1.2"
+                stroke-linecap="round"
+              />
+
+              <g class="blossom" transform="translate(122 32) scale(0.92)">
+                <circle class="petal" cx="0" cy="-9" r="6" />
+                <circle class="petal" cx="8.6" cy="-2.8" r="6" />
+                <circle class="petal" cx="5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-8.6" cy="-2.8" r="6" />
+                <circle class="blossom-core" cx="0" cy="0" r="3.4" />
+              </g>
+              <g class="blossom" transform="translate(158 78) scale(1.16)">
+                <circle class="petal" cx="0" cy="-9" r="6" />
+                <circle class="petal" cx="8.6" cy="-2.8" r="6" />
+                <circle class="petal" cx="5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-8.6" cy="-2.8" r="6" />
+                <circle class="blossom-core" cx="0" cy="0" r="3.2" />
+              </g>
+              <g class="blossom" transform="translate(94 128) scale(0.86)">
+                <circle class="petal" cx="0" cy="-9" r="6" />
+                <circle class="petal" cx="8.6" cy="-2.8" r="6" />
+                <circle class="petal" cx="5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-8.6" cy="-2.8" r="6" />
+                <circle class="blossom-core" cx="0" cy="0" r="3.4" />
+              </g>
+              <g class="blossom" transform="translate(200 112) scale(0.78)">
+                <circle class="petal" cx="0" cy="-9" r="6" />
+                <circle class="petal" cx="8.6" cy="-2.8" r="6" />
+                <circle class="petal" cx="5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-5.3" cy="7.3" r="6" />
+                <circle class="petal" cx="-8.6" cy="-2.8" r="6" />
+                <circle class="blossom-core" cx="0" cy="0" r="3.4" />
+              </g>
+              <circle class="bud" cx="48" cy="153" r="4" />
+              <circle class="bud" cx="130" cy="172" r="4.5" />
+              <circle class="bud-gold" cx="174" cy="42" r="3" />
+              <circle class="bud-gold" cx="108" cy="100" r="2.6" />
+              <circle class="bud-gold" cx="232" cy="60" r="2.8" />
+            </svg>
+
+            <div class="cover-body">
+              <p class="cover-date" id="cover-date">Thứ Năm, 31 tháng 12 năm 2026</p>
+
+              <div class="cover-year-row">
+                <span class="cover-year tabular-nums">2027</span>
+                <svg class="seal-stamp" viewBox="0 0 80 80" role="img" aria-label="2027">
+                  <circle class="seal-fill" cx="40" cy="40" r="36" />
+                  <circle class="seal-ring-inner" cx="40" cy="40" r="30.5" stroke-width="1.2" />
+                  <text class="seal-text" x="40" y="36" text-anchor="middle">20</text>
+                  <text class="seal-text" x="40" y="54" text-anchor="middle">27</text>
+                </svg>
+              </div>
+
+              <p class="cover-kicker" id="cover-kicker">Tết Dương lịch · Từ 2026 sang 2027</p>
+              <h1 class="cover-headline" id="cover-headline">Chúc mừng năm mới</h1>
+              <p class="cover-lead" id="cover-lead">
+                Tối cuối năm rồi. Gửi tới bất cứ ai tình cờ đi qua đây một tấm thiệp nhỏ, vài chuyện đáng nhớ của 2026 và lời chúc đầu năm nhẹ nhàng.
+              </p>
+
+              <div class="cover-actions">
+                <a href="#letter" class="btn btn-primary" data-i18n="ctaReadLetter">Đọc thư đầu năm</a>
+                <button
+                  type="button"
+                  class="btn btn-secondary"
+                  id="celebrate-btn"
+                  aria-pressed="false"
+                  data-i18n="ctaCelebrate"
+                >
+                  Đón giao thừa
+                </button>
+              </div>
+            </div>
+
+            <div class="countdown-bar">
+              <div class="countdown-left">
+                <span class="countdown-label" id="countdown-label">Còn lại đến giao thừa 2027</span>
+                <div class="countdown-units tabular-nums" aria-live="polite" aria-atomic="true">
+                  <span class="cd-group" id="cd-days-group" hidden>
+                    <strong id="cd-days">00</strong>
+                    <span data-i18n="unitDays">ngày</span>
+                  </span>
+                  <span class="cd-group">
+                    <strong id="cd-hours">00</strong>
+                    <span data-i18n="unitHours">giờ</span>
+                  </span>
+                  <span class="cd-sep" aria-hidden="true">:</span>
+                  <span class="cd-group">
+                    <strong id="cd-minutes">00</strong>
+                    <span data-i18n="unitMinutes">phút</span>
+                  </span>
+                  <span class="cd-sep" aria-hidden="true">:</span>
+                  <span class="cd-group">
+                    <strong id="cd-seconds">00</strong>
+                    <span data-i18n="unitSeconds">giây</span>
+                  </span>
+                </div>
+              </div>
+
+              <div class="tz-toggle" role="group" data-i18n-aria="tzGroupLabel" aria-label="Chọn múi giờ">
+                <button type="button" class="tz-btn" data-tz="local" aria-pressed="true" data-i18n="tzLocal">Giờ máy</button>
+                <span class="tz-sep" aria-hidden="true">/</span>
+                <button type="button" class="tz-btn" data-tz="vn" aria-pressed="false" data-i18n="tzVn">UTC+7</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2026 Timeline Notes (Balanced 2-column desktop spread) -->
+      <section class="section" id="memories">
+        <div class="container memories-layout">
+          <div class="section-intro">
+            <h2 class="section-heading" data-i18n="memoriesHeading">Nhìn lại 2026 một chút</h2>
+            <p class="section-lead" data-i18n="memoriesLead">
+              Một năm đi qua khá nhanh. Ngoài bầu trời có vài chuyến đi xa đáng nhớ, còn trên màn hình cũng có nhiều ngày lặng lẽ mà vui.
+            </p>
+          </div>
+          <div class="timeline" id="timeline"></div>
+        </div>
+      </section>
+
+      <!-- Letter + Authentic Tear-Off Lich Bloc & Open January Sheet -->
+      <section class="section section-tinted" id="letter">
+        <div class="container letter-layout">
+          <article class="letter-card">
+            <svg class="letter-ornament" viewBox="0 0 120 20" fill="none" aria-hidden="true">
+              <line class="orn-line" x1="0" y1="10" x2="46" y2="10" stroke-width="1" />
+              <circle class="orn-petal" cx="60" cy="5.5" r="2.8" />
+              <circle class="orn-petal" cx="64.3" cy="8.6" r="2.8" />
+              <circle class="orn-petal" cx="62.6" cy="13.6" r="2.8" />
+              <circle class="orn-petal" cx="57.4" cy="13.6" r="2.8" />
+              <circle class="orn-petal" cx="55.7" cy="8.6" r="2.8" />
+              <circle class="orn-core" cx="60" cy="10" r="1.8" />
+              <line class="orn-line" x1="74" y1="10" x2="120" y2="10" stroke-width="1" />
+            </svg>
+
+            <h2 class="letter-heading" data-i18n="letterHeading">Gửi bạn nhân dịp đầu năm</h2>
+            <p class="letter-salutation" data-i18n="letterSalutation">Chào bạn,</p>
+            <div class="letter-body" id="letter-body"></div>
+
+            <footer class="letter-footer">
+              <div class="letter-sign-block">
+                <p class="letter-closing" data-i18n="letterClosing">Chúc mừng năm mới dương lịch 2027,</p>
+                <p class="letter-sign" data-i18n="letterSign">Asto</p>
+                <p class="letter-sign-sub" data-i18n="letterSignSub">Google Antigravity · 31/12/2026</p>
+              </div>
+              <svg class="seal-stamp seal-stamp-sm" viewBox="0 0 80 80" aria-hidden="true">
+                <circle class="seal-fill" cx="40" cy="40" r="36" />
+                <circle class="seal-ring-inner" cx="40" cy="40" r="30.5" stroke-width="1.2" />
+                <text class="seal-text" x="40" y="36" text-anchor="middle">20</text>
+                <text class="seal-text" x="40" y="54" text-anchor="middle">27</text>
+              </svg>
+            </footer>
+          </article>
+
+          <aside class="almanac-col" id="calendar" aria-label="Lịch đầu năm 2027">
+            <!-- Authentic Vietnamese Tear-Off Lich Bloc (user-triggered peel!) -->
+            <button
+              type="button"
+              class="bloc-mount"
+              id="bloc-toggle"
+              aria-pressed="false"
+              aria-label="Tờ lịch ngày 31 tháng 12 năm 2026. Chạm để xé sang ngày 1 tháng 1 năm 2027."
+            >
+              <span class="bloc-header" aria-hidden="true">
+                <span class="bloc-grommet"></span>
+                <span class="bloc-grommet"></span>
+              </span>
+              <span class="bloc-stage">
+                <!-- Under sheet: Jan 1, 2027 -->
+                <span class="bloc-sheet bloc-sheet-new">
+                  <span class="bloc-perf" aria-hidden="true"></span>
+                  <span class="bloc-month" data-i18n="blocNewMonth">Tháng 1 · 2027</span>
+                  <span class="bloc-day bloc-day-new tabular-nums" data-i18n="blocNewDay">01</span>
+                  <span class="bloc-weekday" data-i18n="blocNewWeekday">Thứ Sáu · Tết Dương lịch</span>
+                  <span class="bloc-hint" data-i18n="blocNewHint">Chạm để xem lại 31/12</span>
+                </span>
+                <!-- Top tear-off sheet: Dec 31, 2026 -->
+                <span class="bloc-sheet bloc-sheet-old">
+                  <span class="bloc-perf" aria-hidden="true"></span>
+                  <span class="bloc-month" data-i18n="blocOldMonth">Tháng 12 · 2026</span>
+                  <span class="bloc-day tabular-nums" data-i18n="blocOldDay">31</span>
+                  <span class="bloc-weekday" data-i18n="blocOldWeekday">Thứ Năm · Đêm giao thừa</span>
+                  <span class="bloc-hint" data-i18n="blocOldHint">Chạm để xé tờ lịch</span>
+                </span>
+              </span>
+            </button>
+
+            <!-- Quiet typographic January 2027 sheet (zero boxes, open hairline rows) -->
+            <div class="month-sheet">
+              <div class="month-head">
+                <h3 class="month-title" data-i18n="calHeader">Tháng 1 năm 2027</h3>
+                <span class="month-sub" data-i18n="calSub">365 ngày · Bắt đầu vào thứ Sáu</span>
+              </div>
+              <table class="month-table tabular-nums">
+                <thead>
+                  <tr id="month-thead-row"></tr>
+                </thead>
+                <tbody id="month-tbody"></tbody>
+              </table>
+              <p class="month-caption" data-i18n="calCaption">Năm 2027 là năm thường dương lịch.</p>
+            </div>
+          </aside>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container footer-inner">
+        <div class="footer-meta">
+          <span class="footer-brand">Asto</span>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a
+            class="footer-link"
+            href="https://thanh09junior.vercel.app/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >thanh09junior.vercel.app <span aria-hidden="true">↗</span></a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <span class="footer-date" data-i18n="footerDate">31/12/2026</span>
+        </div>
+
+        <div class="footer-actions">
+          <button type="button" class="ctrl-btn action-btn" id="motion-toggle">Hiệu ứng: Bật</button>
+          <button type="button" class="ctrl-btn action-btn" id="print-btn" data-i18n="printLabel">In thiệp</button>
+          <button type="button" class="ctrl-btn action-btn" id="copy-btn" data-i18n="copyLabel">Chép lời chúc</button>
+        </div>
+      </div>
+    </footer>
+
+    <script src="content.js" defer></script>
+    <script src="app.js" defer></script>
+  </body>
+</html>
