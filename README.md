@@ -1,13 +1,25 @@
 # 2027 New Year Card (EN / VI)
 
-A static, bilingual (Vietnamese and English) Gregorian New Year 2027 greeting card built with plain HTML, CSS, and vanilla JavaScript. Designed to host directly on GitHub Pages with no build step and no third-party runtime requests.
+A static, bilingual (Vietnamese and English) Gregorian New Year 2027 greeting card consolidated into a single `index.html` (with self-hosted binary fonts and favicon under `assets/`). Designed to host directly on GitHub Pages with no build step and no third-party runtime requests.
 
 ## Features
 
 - **Bilingual (VI / EN):** Instant language switch preserving scroll state, defaulting to browser language (`localStorage` only, no cookies).
 - **Dual themes:** Daylight cotton-paper palette and Evening dark-indigo palette with a warm vermilion and antique-gold accent.
 - **Interactive New Year's Eve touches:** Live countdown (`Local` or `UTC+7`), midnight celebration toggle with subtle geometric bursts, and a tear-off *lịch bloc* sheet (`31 Dec 2026` → `1 Jan 2027`) paired with an open January 2027 month sheet.
-- **Accessibility & print:** Self-hosted fonts, `Motion: On / Off` control, `prefers-reduced-motion` support, strict `Content-Security-Policy`, and a print stylesheet for A4 keepsake printing.
+- **Accessibility & print:** Self-hosted fonts, `Motion: On / Off` control, `prefers-reduced-motion` support, hash-based `Content-Security-Policy` (no `'unsafe-inline'`), and a print stylesheet for A4 keepsake printing.
+
+## Content Security Policy & Maintenance
+
+Because GitHub Pages serves static files without custom HTTP response headers, per-response CSP nonces are not available. To keep all HTML, CSS, and JavaScript inside `index.html` without weakening CSP via `'unsafe-inline'`, `script-src` and `style-src` pin exact **SHA-256 hashes** of the inline blocks (keeping `theme-init` in `<head>` to prevent theme/language flash, plus the combined script at the end of `<body>` and one `<style>` block — 3 hashes total).
+
+The inherent trade-off is that those hashes must be regenerated whenever the inline CSS or JS changes by even 1 byte (browsers normalize `\r\n` to `\n` before hashing, so `index.html` is kept in LF). After editing inline CSS or JS in `index.html`, refresh the hashes with:
+
+```sh
+python -c "import base64,hashlib,pathlib,re; q=chr(39); p=pathlib.Path('index.html'); s=p.read_text('utf-8').replace('\r\n','\n').replace('\r','\n'); h=lambda x:q+'sha256-'+base64.b64encode(hashlib.sha256(x.encode('utf-8')).digest()).decode()+q; sc=' '.join(h(m) for m in re.findall(r'<script>(.*?)</script>',s,re.S)); st=' '.join(h(m) for m in re.findall(r'<style>(.*?)</style>',s,re.S)); assert sc and st; s2=re.sub(r'script-src [^;]+','script-src '+sc,re.sub(r'style-src [^;]+','style-src '+st,s,count=1),count=1); p.write_text(s2,'utf-8',newline='\n'); print('Updated:',sc,'|',st)"
+```
+
+If this card later grows frequent edits, switching GitHub Pages from branch publishing to a GitHub Actions deploy step can recompute these hashes automatically during deployment.
 
 ## Local Preview
 
