@@ -1075,18 +1075,19 @@ a {
 
 /* Note from the author */
 .owner-note {
-  margin-top: var(--sp-6);
-  padding-top: var(--sp-5);
-  border-top: 1px solid var(--border-rule);
   max-width: 62ch;
+  margin: 0 auto;
+  padding-left: var(--sp-5);
+  border-left: 2px solid var(--accent-gold-line);
   display: flex;
   flex-direction: column;
   gap: var(--sp-3);
 }
 .owner-note-title {
   margin: 0;
-  font-size: var(--text-base);
+  font-size: var(--text-lg);
   font-weight: 600;
+  line-height: 1.35;
   color: var(--ink-primary);
 }
 .owner-note p {
@@ -1095,7 +1096,10 @@ a {
   line-height: 1.72;
   color: var(--ink-secondary);
 }
-
+.owner-note .owner-note-closing {
+  color: var(--ink-primary);
+  font-weight: 500;
+}
 /* Authentic Vietnamese Tear-Off Lich Bloc */
 .almanac-col {
   display: flex;
